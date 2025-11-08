@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Nossas Datas 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #b30000; /* Um tom de vermelho */
+    color: rgb(248, 248, 248);
+  }
+
+  .container {
+    background: #e60e0e;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    margin-bottom: 30px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    font-size: 20px;
+    text-align: left;
+  }
+
+  li {
+    margin: 15px 0;
+  }
+
+  button {
+    margin-top: 40px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    background: rgb(247, 238, 238);
+    color: rgb(250, 16, 16);
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  button:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+  }
+
+  .float-item {
+    position: fixed;
+    color: white;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+    font-size: 18px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🤍 Nossas Datas 🤍 </h1>
+
+  <ul>
+    <li>🎀 11 de maio: Nosso reencontro.</li>
+    <li>🌟 16 de maio: Nos vimos pela primeira vez.</li>
+    <li>🎶 27 de junho: Primeiro show.</li>
+    <li>💔 07 de julho: Você fez outra escolha.</li>
+    <li>💝 31 de julho: Você voltou.</li>
+    <li>🌸 04 de agosto: Nos vimos novamente.</li>
+    <li>🤍 08 de novembro: ...... </li>
+  </ul>
+
+  <button id="goPedido">Siga em diante </button>
+</div>
+
+<script>
+  // Função para criar corações brancos subindo
+  function criarCoracoes() {
+    const coracao = document.createElement('div');
+    coracao.classList.add('float-item');
+    coracao.innerHTML = '🤍';
+    coracao.style.left = Math.random() * window.innerWidth + 'px';
+    coracao.style.fontSize = Math.random() * 30 + 15 + 'px';
+    coracao.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    document.body.appendChild(coracao);
+    setTimeout(() => coracao.remove(), 6000);
+  }
+
+  // Criação inicial
+  for (let i = 0; i < 40; i++) criarCoracoes();
+  setInterval(criarCoracoes, 300);
+
+  // Redireciona
+  document.getElementById('goPedido').addEventListener('click', () => {
+    window.location.href = 'pedido.html';
+  });
+</script>
+
+</body>
+</html>
+
